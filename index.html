@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive Maintenance Operations Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Executive Summary Bar (Fixed Top) -->
+    <section class="executive-bar">
+        <div class="container">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">PREVENTED DOWNTIME</div>
+                    <div class="kpi-value">127 hours</div>
+                    <div class="kpi-trend positive">▲ 23% from last month</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">COST SAVINGS YTD</div>
+                    <div class="kpi-value">$2.4M</div>
+                    <div class="kpi-trend positive">▲ 18% from target</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">MAINTENANCE EFFICIENCY</div>
+                    <div class="kpi-value">31%</div>
+                    <div class="kpi-trend positive">▲ 31% reduction in emergency repairs</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">OEE IMPROVEMENT</div>
+                    <div class="kpi-value">84%</div>
+                    <div class="kpi-trend positive">▲ 12% from 72% baseline</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <div class="container">
+            <div class="nav-items">
+                <button class="nav-item active" data-page="dashboard">Dashboard</button>
+                <button class="nav-item" data-page="production">Production Floor</button>
+                <button class="nav-item" data-page="forecast">Forecast</button>
+                <button class="nav-item" data-page="analytics">Analytics</button>
+                <button class="nav-item" data-page="cases">Case Studies</button>
+                <button class="nav-item" data-page="calculator">ROI Calculator</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Grid -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page: Dashboard -->
+            <div class="page-content active" id="page-dashboard">
+                <div class="dashboard-overview">
+                    <div class="section-header">
+                        <h1 class="section-title">Operations Overview</h1>
+                        <p class="section-subtitle">Real-time system status</p>
+                    </div>
+                    
+                    <div class="machine-grid" id="machineGridDashboard">
+                        <!-- Top 6 machines will be dynamically loaded -->
+                    </div>
+
+                    <div class="quick-stats">
+                        <div class="stat-card">
+                            <div class="stat-label">CRITICAL ALERTS</div>
+                            <div class="stat-value critical">2</div>
+                            <div class="stat-description">Machines requiring immediate attention</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">WARNINGS</div>
+                            <div class="stat-value warning">3</div>
+                            <div class="stat-description">Machines requiring scheduled maintenance</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">HEALTHY</div>
+                            <div class="stat-value safe">7</div>
+                            <div class="stat-description">Machines operating normally</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">SCHEDULED TODAY</div>
+                            <div class="stat-value">2</div>
+                            <div class="stat-description">Maintenance interventions</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page: Production Floor -->
+            <div class="page-content" id="page-production">
+                <div class="section-header">
+                    <h1 class="section-title">Production Floor Status</h1>
+                    <p class="section-subtitle">Real-time health monitoring - Click any machine for details</p>
+                </div>
+                
+                <div class="machine-grid" id="machineGrid">
+                    <!-- Machines will be dynamically loaded -->
+                </div>
+
+            </div>
+
+            <!-- Page: Forecast -->
+            <div class="page-content" id="page-forecast">
+                <div class="section-header">
+                    <h1 class="section-title">30-Day Forecast</h1>
+                    <p class="section-subtitle">Maintenance scheduling and predictions</p>
+                    <div class="date-range">
+                        <span class="date-label">Feb 1 - Mar 3, 2026</span>
+                    </div>
+                </div>
+                    
+                    <div class="timeline-container">
+                        <div class="timeline-header">
+                            <div class="timeline-machine-label">MACHINE</div>
+                            <div class="timeline-grid-header">
+                                <span>Week 1</span>
+                                <span>Week 2</span>
+                                <span>Week 3</span>
+                                <span>Week 4</span>
+                            </div>
+                        </div>
+                        <div class="timeline-body" id="timelineBody">
+                            <!-- Timeline rows will be dynamically loaded -->
+                        </div>
+                        <div class="timeline-legend">
+                            <div class="legend-item">
+                                <span class="legend-swatch predicted"></span>
+                                <span class="legend-text">Predicted failure</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-swatch scheduled"></span>
+                                <span class="legend-text">Scheduled maintenance</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-swatch completed"></span>
+                                <span class="legend-text">Completed</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-swatch emergency"></span>
+                                <span class="legend-text">Emergency repair</span>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+
+            <!-- Page: Analytics -->
+            <div class="page-content" id="page-analytics">
+                <div class="section-header">
+                    <h1 class="section-title">Root Cause Analytics</h1>
+                    <p class="section-subtitle">Failure pattern identification and optimization metrics</p>
+                </div>
+                
+                <div class="analytics-grid">
+                    <div class="chart-card">
+                        <h2 class="chart-title">Top Failure Predictors</h2>
+                        <canvas id="predictorsChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h2 class="chart-title">Equipment Failure Rate</h2>
+                        <canvas id="equipmentChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="section-header" style="margin-top: 48px;">
+                    <h1 class="section-title">Maintenance Optimization</h1>
+                    <p class="section-subtitle">Performance improvements</p>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">MTBF IMPROVEMENT</div>
+                        <div class="metric-comparison">
+                            <div class="metric-before">
+                                <span class="metric-label-small">BEFORE</span>
+                                <span class="metric-value-small">127 hrs</span>
+                            </div>
+                            <div class="metric-arrow">→</div>
+                            <div class="metric-after">
+                                <span class="metric-label-small">AFTER</span>
+                                <span class="metric-value-small">189 hrs</span>
+                            </div>
+                        </div>
+                        <div class="metric-change positive">+49% increase</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">PLANNED VS UNPLANNED</div>
+                        <div class="metric-comparison">
+                            <div class="metric-before">
+                                <span class="metric-label-small">BEFORE</span>
+                                <span class="metric-value-small">40:60</span>
+                            </div>
+                            <div class="metric-arrow">→</div>
+                            <div class="metric-after">
+                                <span class="metric-label-small">AFTER</span>
+                                <span class="metric-value-small">78:22</span>
+                            </div>
+                        </div>
+                        <div class="metric-change positive">+95% improvement</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">SPARE PARTS INVENTORY</div>
+                        <div class="metric-comparison">
+                            <div class="metric-before">
+                                <span class="metric-label-small">BEFORE</span>
+                                <span class="metric-value-small">$840K</span>
+                            </div>
+                            <div class="metric-arrow">→</div>
+                            <div class="metric-after">
+                                <span class="metric-label-small">AFTER</span>
+                                <span class="metric-value-small">$520K</span>
+                            </div>
+                        </div>
+                        <div class="metric-change positive">-38% reduction</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">TECHNICIAN UTILIZATION</div>
+                        <div class="metric-comparison">
+                            <div class="metric-before">
+                                <span class="metric-label-small">BEFORE</span>
+                                <span class="metric-value-small">64%</span>
+                            </div>
+                            <div class="metric-arrow">→</div>
+                            <div class="metric-after">
+                                <span class="metric-label-small">AFTER</span>
+                                <span class="metric-value-small">87%</span>
+                            </div>
+                        </div>
+                        <div class="metric-change positive">+36% improvement</div>
+                    </div>
+                </div>
+
+                <div class="section-header" style="margin-top: 48px;">
+                    <h1 class="section-title">Model Performance</h1>
+                    <p class="section-subtitle">Prediction accuracy and confidence tracking</p>
+                </div>
+                
+                <div class="chart-card">
+                    <canvas id="confidenceChart"></canvas>
+                </div>
+
+                <div class="accuracy-metrics">
+                    <div class="accuracy-card">
+                        <div class="accuracy-label">PRECISION</div>
+                        <div class="accuracy-value">94.2%</div>
+                    </div>
+                    <div class="accuracy-card">
+                        <div class="accuracy-label">RECALL</div>
+                        <div class="accuracy-value">91.8%</div>
+                    </div>
+                    <div class="accuracy-card">
+                        <div class="accuracy-label">FALSE POSITIVE RATE</div>
+                        <div class="accuracy-value">3.1%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page: Case Studies -->
+            <div class="page-content" id="page-cases">
+                <div class="section-header">
+                    <h1 class="section-title">Prevented Failures</h1>
+                    <p class="section-subtitle">Mission-critical interventions this quarter</p>
+                </div>
+                
+                <div class="case-study-grid" id="caseStudyGrid">
+                    <!-- Case studies will be dynamically loaded -->
+                </div>
+            </div>
+
+            <!-- Page: ROI Calculator -->
+            <div class="page-content" id="page-calculator">
+                <div class="section-header">
+                    <h1 class="section-title">Financial Impact Calculator</h1>
+                    <p class="section-subtitle">ROI projection for your operation</p>
+                </div>
+                
+                <div class="calculator-container">
+                    <div class="calculator-inputs">
+                        <div class="input-group">
+                            <label class="input-label">NUMBER OF MACHINES</label>
+                            <input type="number" id="numMachines" class="input-field" value="50" min="1" max="1000">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">AVG DOWNTIME COST ($/HOUR)</label>
+                            <input type="number" id="downtimeCost" class="input-field" value="260000" min="1000" step="1000">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">CURRENT UPTIME (%)</label>
+                            <input type="number" id="currentUptime" class="input-field" value="72" min="1" max="100">
+                        </div>
+                        <button class="btn-primary" id="calculateBtn">Calculate ROI</button>
+                    </div>
+                    
+                    <div class="calculator-results" id="calculatorResults">
+                        <div class="result-card">
+                            <div class="result-label">PROJECTED ANNUAL SAVINGS</div>
+                            <div class="result-value" id="annualSavings">$0</div>
+                        </div>
+                        <div class="result-card">
+                            <div class="result-label">UPTIME IMPROVEMENT</div>
+                            <div class="result-value" id="uptimeImprovement">0%</div>
+                        </div>
+                        <div class="result-card">
+                            <div class="result-label">ROI TIMELINE</div>
+                            <div class="result-value" id="roiTimeline">0 months</div>
+                        </div>
+                        <div class="result-card">
+                            <div class="result-label">BREAK-EVEN POINT</div>
+                            <div class="result-value" id="breakEven">0 days</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Machine Detail Modal -->
+    <div class="modal-overlay" id="machineModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalMachineName">Machine Details</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-grid">
+                    <div class="modal-section">
+                        <h3 class="modal-section-title">Current Status</h3>
+                        <div class="modal-stats">
+                            <div class="modal-stat">
+                                <span class="modal-stat-label">HEALTH SCORE</span>
+                                <span class="modal-stat-value" id="modalHealth">--</span>
+                            </div>
+                            <div class="modal-stat">
+                                <span class="modal-stat-label">NEXT FAILURE</span>
+                                <span class="modal-stat-value" id="modalNextFailure">--</span>
+                            </div>
+                            <div class="modal-stat">
+                                <span class="modal-stat-label">CONFIDENCE</span>
+                                <span class="modal-stat-value" id="modalConfidence">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3 class="modal-section-title">Sensor Readings</h3>
+                        <div class="sensor-list">
+                            <div class="sensor-item">
+                                <span class="sensor-label">Vibration</span>
+                                <div class="sensor-bar">
+                                    <div class="sensor-fill" id="sensorVibration" style="width: 45%"></div>
+                                </div>
+                                <span class="sensor-value">Normal</span>
+                            </div>
+                            <div class="sensor-item">
+                                <span class="sensor-label">Temperature</span>
+                                <div class="sensor-bar">
+                                    <div class="sensor-fill" id="sensorTemp" style="width: 62%"></div>
+                                </div>
+                                <span class="sensor-value">Elevated</span>
+                            </div>
+                            <div class="sensor-item">
+                                <span class="sensor-label">Power Draw</span>
+                                <div class="sensor-bar">
+                                    <div class="sensor-fill" id="sensorPower" style="width: 38%"></div>
+                                </div>
+                                <span class="sensor-value">Normal</span>
+                            </div>
+                            <div class="sensor-item">
+                                <span class="sensor-label">Cycle Time</span>
+                                <div class="sensor-bar">
+                                    <div class="sensor-fill" id="sensorCycle" style="width: 71%"></div>
+                                </div>
+                                <span class="sensor-value">Degrading</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-section" style="margin-top: 24px;">
+                    <h3 class="modal-section-title">Health Trend (Last 30 Days)</h3>
+                    <canvas id="modalHealthChart"></canvas>
+                </div>
+                
+                <div class="modal-section" style="margin-top: 24px;">
+                    <h3 class="modal-section-title">Maintenance History</h3>
+                    <div class="history-list" id="maintenanceHistory">
+                        <div class="history-item">
+                            <span class="history-date">Jan 15, 2026</span>
+                            <span class="history-type">Scheduled Maintenance</span>
+                            <span class="history-status completed">Completed</span>
+                        </div>
+                        <div class="history-item">
+                            <span class="history-date">Dec 8, 2025</span>
+                            <span class="history-type">Bearing Replacement</span>
+                            <span class="history-status completed">Completed</span>
+                        </div>
+                        <div class="history-item">
+                            <span class="history-date">Nov 22, 2025</span>
+                            <span class="history-type">Routine Inspection</span>
+                            <span class="history-status completed">Completed</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-section" style="margin-top: 24px;">
+                    <h3 class="modal-section-title">Recommended Actions</h3>
+                    <div class="action-list" id="recommendedActions">
+                        <div class="action-item">
+                            <span class="action-priority high">HIGH</span>
+                            <span class="action-text">Schedule maintenance within 8 days</span>
+                        </div>
+                        <div class="action-item">
+                            <span class="action-priority medium">MEDIUM</span>
+                            <span class="action-text">Monitor temperature readings daily</span>
+                        </div>
+                        <div class="action-item">
+                            <span class="action-priority low">LOW</span>
+                            <span class="action-text">Review cycle time optimization</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
